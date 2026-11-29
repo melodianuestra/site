@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oferta especial</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, tender; a short pause right after the purchase
+   IDEA a gift tag: "and two more, for the people you'd forget otherwise"
+   PICTURE three record sleeves fanned out, the first marked "tu pedido"
+   COLOUR cream ground, wine, gold accent
+   TYPE Fraunces + Figtree
+   LAYOUT one calm column: confirmation, offer, sleeves, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#FBF3EA,#1d0a11);--ink:light-dark(#2a1017,#f7e9ec);--soft:light-dark(#6e4b55,#d8b9c1);--wine:light-dark(#7A1E3A,#c9476e);--panel:light-dark(#fffaf4,#2a0f19);--line:light-dark(#ead9cc,#4a2230);--gold:#C9A35A}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}
+p{margin:0}
+.ok{background:#2f6b4f;color:#fff;text-align:center;padding:12px 16px;font-weight:700}
+main{max-width:760px;margin:0 auto;padding:clamp(28px,5vw,56px) max(5vw,16px)}
+.lead{color:var(--soft);font-size:19px;margin:16px 0 28px}
+.sleeves{display:flex;justify-content:center;align-items:flex-end;gap:0;margin:8px 0 30px;padding-top:10px}
+.sl{width:clamp(110px,26vw,170px);aspect-ratio:1;border-radius:14px;background:#7A1E3A;color:#fbeff2;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;font-family:Fraunces,serif;line-height:1.15;box-shadow:0 18px 30px -18px rgba(60,10,25,.6)}
+.sl small{font-family:Figtree,sans-serif;font-size:13px;opacity:.85}
+.sl b{font-size:clamp(16px,2.2vw,20px)}
+.sl:nth-child(1){transform:rotate(-7deg) translateX(18px);background:#5c1129}
+.sl:nth-child(2){transform:translateY(-12px);z-index:2;background:#C9A35A;color:#2a1017}
+.sl:nth-child(3){transform:rotate(7deg) translateX(-18px)}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,4vw,36px)}
+.box ul{margin:16px 0 0;padding-left:20px}
+.box li{margin-bottom:8px}
+.math{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line);font-size:16px}
+.math span:nth-child(even){text-align:right;white-space:nowrap}
+.math .tot{font-weight:700;color:var(--wine);font-size:20px}
+.cta{margin-top:28px;text-align:center}
+cakto-upsell-accept::part(button){background-color:#7A1E3A;color:#fff;font:700 18px Figtree,sans-serif;border-radius:999px;padding:16px 28px;width:100%;max-width:520px;min-height:56px;border:0;cursor:pointer}
+cakto-upsell-reject::part(button){background:transparent;color:#6e4b55;font:500 15px Figtree,sans-serif;text-decoration:underline;border:0;margin-top:12px;cursor:pointer}
+.note{font-size:14px;color:var(--soft);text-align:center;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="ok">Tu pago fue aprobado. Tu canción ya está en camino.</div>
+<main>
+  <h1>¿Hay alguien más que merece su propia canción?</h1>
+  <p class="lead">Ya que estamos escribiendo la tuya, podemos crear dos canciones más para otras personas o fechas: mamá, tu mejor amiga, el aniversario que viene. Solo ahora, en esta página, las dos salen por menos que una.</p>
+
+  <div class="sleeves" aria-hidden="true">
+    <div class="sl"><small>Tu pedido</small><b>Canción 1</b></div>
+    <div class="sl"><small>Para mamá</small><b>Canción 2</b></div>
+    <div class="sl"><small>Para quien tú quieras</small><b>Canción 3</b></div>
+  </div>
+
+  <div class="box">
+    <h2 style="font-size:26px">Pack de 2 canciones más</h2>
+    <ul>
+      <li>Dos canciones originales, cada una con su propia historia y estilo</li>
+      <li>Letra en PDF y portada ilustrada para cada una</li>
+      <li>Un formulario para cada canción, cuando quieras llenarlo</li>
+      <li>Entrega por email en hasta 24 horas después de cada formulario</li>
+    </ul>
+    <div class="math">
+      <span>2 canciones al precio normal (US$ 19 cada una)</span><span>US$ 38</span>
+      <span class="tot">En esta página</span><span class="tot">US$ 25</span>
+    </div>
+  </div>
+
+  <div class="cta">
+    <div>
+      <cakto-upsell-buttons>
+        <cakto-upsell-accept bg-color="#7A1E3A" text-color="#ffffff" upsell-accept-url="members_area" offer-id="ussyc5m" app-base-url="https://app.cakto.com.br" offer-type="upsell" upsell-reject-url="members_area">Sí, quiero mis 2 canciones extra por US$ 25</cakto-upsell-accept>
+        <cakto-upsell-reject upsell-reject-url="members_area">No, gracias, solo quiero mi canción</cakto-upsell-reject>
+      </cakto-upsell-buttons>
+      <script type="text/javascript" src="https://caktoscripts.nyc3.cdn.digitaloceanspaces.com/upsell.js"></script>
+    </div>
+  </div>
+  <p class="note">Si pagaste con tarjeta, se cobra con un clic, sin volver a escribir tus datos. Garantía de 7 días.</p>
+</main>
+</body>
+</html>
