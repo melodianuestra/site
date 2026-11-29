@@ -125,6 +125,21 @@ nav .links a:hover{color:var(--wine)}
 .close h2{max-width:18em;margin:0 auto 22px}
 footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+h1 em{font-style:italic;font-weight:500;color:var(--wine)}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px}
+.vs-col{border-radius:22px;padding:26px 26px 22px;border:1px solid var(--line)}
+.vs-col h3{font-family:Fraunces,serif;font-size:24px;margin-bottom:12px}
+.vs-col ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.vs-col li{padding-left:28px;position:relative}
+.vs-col.no{opacity:.75}
+.vs-col.no li::before{content:"✕";position:absolute;left:0;color:#9a8a8f}
+.vs-col.yes{background:var(--wine);color:#fbf3ea;border-color:transparent}
+.vs-col.yes li::before{content:"✓";position:absolute;left:0;color:#E8C98A;font-weight:700}
+.deadline{border:2px dashed var(--gold);border-radius:26px;padding:38px 24px}
+.dl-k{text-transform:uppercase;letter-spacing:.16em;font-size:13px;font-weight:700;color:var(--gold)}
+.deadline h2{max-width:18em;margin:10px auto 18px}
+.dl-clock{font-family:Fraunces,serif;font-size:clamp(28px,6vw,44px);font-weight:600;color:var(--wine)}
+@media(max-width:760px){.vs{grid-template-columns:1fr}}
 .sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:5;display:none}
 .sticky .btn{width:100%;box-shadow:0 12px 30px -10px rgba(60,10,25,.6)}
 @media(max-width:900px){.occ{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -138,7 +153,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
   <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
-<div class="top">Pídela hoy y llega por email en hasta 24 horas, a tiempo para Navidad</div>
+<div class="top">🎄 Navidad: pide hasta el <b>23 de diciembre</b> y la recibes antes de Nochebuena · <span id="cd"></span></div>
 
 <nav>
   <a class="brand" href="#inicio"><img src="img/icono.jpg" alt="" width="34" height="37" style="border-radius:8px">Melodía Nuestra</a>
@@ -149,13 +164,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 <header class="band" id="inicio">
   <div class="wrap hero">
     <div>
-      <h1>Su historia, convertida en una canción que nunca va a olvidar</h1>
-      <p class="lead">Nos cuentas cómo se conocieron, sus apodos y sus recuerdos. Nosotros los convertimos en una canción original, con sus nombres, en el estilo que más le guste.</p>
-      <a class="btn" href="https://pay.cakto.com.br/n5kyr2a_1387041" target="_blank" rel="noopener">Crear mi canción <small>US$ 19</small></a>
+      <h1>Este año, haz que llore de emoción <em>(y no por otro perfume)</em></h1>
+      <p class="lead">Una canción <b>original</b> con su nombre, sus apodos y los recuerdos que solo ustedes conocen. Tú nos cuentas la historia en 5 minutos. En hasta 24 horas la tienes en tu email, lista para darle play delante de ella.</p>
+      <a class="btn" href="https://pay.cakto.com.br/n5kyr2a_1387041" target="_blank" rel="noopener">Quiero su canción ahora <small>US$ 19</small></a>
       <ul class="trust">
         <li><svg><use href="#check"/></svg>Lista en hasta 24 horas</li>
         <li><svg><use href="#check"/></svg>Una revisión gratis de la letra</li>
-        <li><svg><use href="#check"/></svg>Garantía de 7 días</li>
+        <li><svg><use href="#check"/></svg>Si no te emociona, te devolvemos el dinero</li>
       </ul>
     </div>
     <div>
@@ -175,9 +190,20 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
   </div>
 </header>
 
+<section class="band">
+  <div class="wrap">
+    <h2 class="center" style="max-width:20em;margin:0 auto">Seamos honestos: nadie se acuerda del regalo del año pasado</h2>
+    <p class="center" style="color:var(--soft);max-width:38em;margin:16px auto 0">La bufanda, el perfume, la tarjeta de regalo. Se agradecen, se guardan y se olvidan. Lo que sí se recuerda es el momento en que alguien te demuestra que <b>se acuerda de todo</b>: cómo se conocieron, el apodo ridículo, aquella noche que nadie más entiende.</p>
+    <div class="vs">
+      <div class="vs-col no"><h3>Otro regalo más</h3><ul><li>Lo eliges en 10 minutos en el centro comercial</li><li>Cualquiera se lo podría regalar</li><li>Dura hasta que se gasta o pasa de moda</li><li>Envío, filas y paquetes que llegan tarde</li></ul></div>
+      <div class="vs-col yes"><h3>Su canción</h3><ul><li>Escrita desde cero con su historia</li><li>Nadie más en el mundo tiene una igual</li><li>La va a escuchar en cada aniversario, cada viaje, cada vez que te extrañe</li><li>Llega por email en hasta 24 horas, sin salir de casa</li></ul></div>
+    </div>
+  </div>
+</section>
+
 <section class="band wine" id="como">
   <div class="wrap">
-    <h2>Así de fácil, en tres pasos</h2>
+    <h2>Listo en 3 pasos. Tú solo pones la historia</h2>
     <ol class="steps">
       <li><div class="n">1</div><h3>Haz tu pedido</h3><p>Pagas de forma segura con tarjeta, PayPal, Apple Pay u OXXO (México).</p></li>
       <li><div class="n">2</div><h3>Cuéntanos su historia</h3><p>Respondes un formulario corto: nombres, cómo se conocieron, momentos especiales y el estilo de música.</p></li>
@@ -190,8 +216,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
   <div class="wrap moment">
     <figure class="ph tall"><img src="img/navidad.jpg" alt="Mujer emocionada escuchando una canción en el celular junto al árbol de Navidad" loading="lazy" width="720" height="894"></figure>
     <div class="moment-txt">
-      <h2>Ese momento en que escucha su nombre en la canción</h2>
-      <p>Un perfume se termina y una tarjeta se guarda en un cajón. Una canción con su historia se vuelve a escuchar en cada aniversario, en cada viaje en el auto, cada vez que te extraña.</p>
+      <h2>Imagina su cara cuando escuche su nombre en la canción</h2>
+      <p>Primero no entiende. Después reconoce el apodo. Luego aparece el recuerdo que solo ustedes dos conocen… y ahí se le quiebra la voz. Ese es el regalo: no la canción, sino el momento en que se da cuenta de que <b>tú te acuerdas de todo</b>.</p><p style="margin-top:12px">Y lo mejor: no se termina. La va a poner en el auto, en la cena de Navidad, en su cumpleaños. Cada vez que la escuche, se va a acordar de ti.</p>
       <figure class="ph"><img src="img/mama.jpg" alt="Madre e hija abrazadas escuchando una canción junto a un regalo" loading="lazy" width="720" height="720"></figure>
     </div>
   </div>
@@ -239,7 +265,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 <section class="band" id="precio" style="padding-top:0">
   <div class="wrap offer">
     <div>
-      <h2>Tu canción personalizada</h2>
+      <h2>Todo lo que recibes por US$ 19</h2>
       <ul>
         <li>Letra original escrita con su historia</li>
         <li>Canción completa en MP3, en el estilo que elijas</li>
@@ -247,14 +273,24 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
         <li>Una revisión gratis de la letra</li>
         <li>Entrega por email en hasta 24 horas</li>
       </ul>
-      <div class="guar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><p><b>Garantía de 7 días.</b> Si no te gusta, te devolvemos el dinero, sin preguntas.</p></div>
+      <div class="guar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><p><b>Garantía total de 7 días.</b> Si al escucharla no se te pone la piel de gallina, te devolvemos el 100% del dinero. Sin preguntas, sin letra pequeña. El riesgo es todo nuestro.</p></div>
     </div>
     <div class="center">
       <div class="price">US$ 19 <small>pago único</small></div>
-      <p style="color:var(--soft);margin:10px 0 22px">Menos que una cena, y se queda para siempre.</p>
+      <p style="color:var(--soft);margin:10px 0 22px">Una canción por encargo con un compositor suele costar cientos de dólares. Aquí es menos que una cena, y se queda para siempre.</p>
       <a class="btn" href="https://pay.cakto.com.br/n5kyr2a_1387041" target="_blank" rel="noopener" style="width:100%">Quiero mi canción</a>
       <p class="pay">Tarjeta de crédito o débito · PayPal · Apple Pay · OXXO (México)</p>
     </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap deadline center">
+    <p class="dl-k">Fecha límite para Navidad</p>
+    <h2>Pide hasta el 23 de diciembre y la tienes antes de Nochebuena</h2>
+    <div class="dl-clock" id="cd2" aria-live="polite"></div>
+    <p style="color:var(--soft);margin:14px auto 22px;max-width:34em">Entregamos en hasta 24 horas después de que nos cuentas su historia. Después del 23, ya no podemos garantizar que llegue a tiempo para la cena del 24.</p>
+    <a class="btn" href="https://pay.cakto.com.br/n5kyr2a_1387041" target="_blank" rel="noopener">Asegurar su canción para Navidad</a>
   </div>
 </section>
 
@@ -275,8 +311,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 </section>
 
 <section class="band wine center close">
-  <h2>Hay regalos que se olvidan. Una canción con su historia, no.</h2>
-  <a class="btn" href="https://pay.cakto.com.br/n5kyr2a_1387041" target="_blank" rel="noopener" style="background:#fbf3ea;color:#5c1129">Crear mi canción por US$ 19</a>
+  <h2>El 24 todos van a abrir regalos. Tú vas a darle play.</h2>
+  <a class="btn" href="https://pay.cakto.com.br/n5kyr2a_1387041" target="_blank" rel="noopener" style="background:#fbf3ea;color:#5c1129">Quiero su canción por US$ 19</a>
 </section>
 
 <footer class="band" style="padding-block:28px">
@@ -286,13 +322,23 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
   </div>
 </footer>
 
-<div class="sticky"><a class="btn" href="https://pay.cakto.com.br/n5kyr2a_1387041" target="_blank" rel="noopener">Quiero mi canción · US$ 19</a></div>
+<div class="sticky"><a class="btn" href="https://pay.cakto.com.br/n5kyr2a_1387041" target="_blank" rel="noopener">Quiero su canción · US$ 19</a></div>
 
 <script>
 {
   const w=document.getElementById('wave');
   w.innerHTML=Array.from({length:28},(_,i)=>`<i style="height:${30+((i*37)%70)}%;animation-delay:${(i%7)*0.12}s"></i>`).join('');
 }
+</script>
+<script>
+(function(){
+  var end=new Date('2026-12-23T23:59:00-05:00');
+  function f(){var d=end-new Date();if(d<=0){var t='Pídela hoy, llega en hasta 24 h';set(t,t);return}
+    var dd=Math.floor(d/864e5),h=Math.floor(d/36e5)%24,m=Math.floor(d/6e4)%60;
+    set('quedan '+dd+' días y '+h+' h',dd+'d '+String(h).padStart(2,'0')+'h '+String(m).padStart(2,'0')+'m')}
+  function set(a,b){var x=document.getElementById('cd'),y=document.getElementById('cd2');if(x)x.textContent=a;if(y)y.textContent=b}
+  f();setInterval(f,30000);
+})();
 </script>
 </body>
 </html>
