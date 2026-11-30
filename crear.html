@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crea su canción · Melodía Nuestra</title>
+<meta name="description" content="Cuéntanos su historia y mira gratis la letra de su canción antes de pagar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1157183253905767');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1157183253905767&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel -->
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FBF3EA,#1d0a11);--ink:light-dark(#2a1017,#f7e9ec);--soft:light-dark(#6e4b55,#d8b9c1);--wine:light-dark(#7A1E3A,#c9476e);--wine-deep:light-dark(#5c1129,#3a0f1d);--gold:#C9A35A;--panel:light-dark(#fffaf4,#2a0f19);--line:light-dark(#ead9cc,#4a2230);--chip:light-dark(#fff,#2a0f19)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,6vw,40px)}
+h2{font-size:clamp(24px,5vw,32px)}
+p{margin:0}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(5vw,16px);max-width:760px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Fraunces,Georgia,serif;font-size:20px;font-weight:600;color:var(--wine)}
+.brand img{border-radius:8px}
+.top{background:var(--wine-deep);color:#fbeff2;text-align:center;font-size:14px;padding:8px 16px}
+main{max-width:640px;margin:0 auto;padding:8px max(5vw,16px) 80px}
+.bar{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 22px}
+.bar i{display:block;height:100%;width:0;background:var(--wine);transition:width .3s}
+.step{display:none}
+.step.on{display:block;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.kicker{color:var(--soft);font-size:15px;margin-bottom:6px}
+.help{color:var(--soft);font-size:15px;margin:8px 0 18px}
+label{display:block;font-weight:700;margin:18px 0 6px}
+label small{font-weight:400;color:var(--soft)}
+input,textarea{width:100%;font:inherit;color:var(--ink);background:var(--chip);border:1.5px solid var(--line);border-radius:14px;padding:13px 15px}
+textarea{min-height:120px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--wine)}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:6px}
+.chips button{font:inherit;font-size:16px;color:var(--ink);background:var(--chip);border:1.5px solid var(--line);border-radius:999px;padding:10px 16px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--wine);border-color:var(--wine);color:#fff}
+.nav{display:flex;gap:10px;margin-top:26px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:14px 26px;border-radius:999px;background:var(--wine);color:#fff;font:700 18px Figtree,sans-serif;text-decoration:none;border:0;cursor:pointer;flex:1}
+.btn:hover{background:var(--wine-deep)}
+.btn[disabled]{opacity:.5;cursor:default}
+.back{background:none;border:0;color:var(--soft);font:inherit;text-decoration:underline;cursor:pointer;padding:10px}
+.err{color:#c0392b;font-size:15px;margin-top:10px;min-height:1em}
+.hp{position:absolute;left:-9999px}
+.loading{text-align:center;padding:40px 0}
+.notes{display:flex;justify-content:center;gap:8px;font-size:34px;margin-bottom:18px}
+.notes span{animation:bob 1.2s ease-in-out infinite}
+.notes span:nth-child(2){animation-delay:.2s}.notes span:nth-child(3){animation-delay:.4s}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.sheet{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px 22px;margin:18px 0;position:relative;box-shadow:0 20px 40px -30px rgba(90,20,40,.5)}
+.sheet h3{font-family:Fraunces,Georgia,serif;font-size:22px;margin:0 0 2px;color:var(--wine)}
+.sheet .de{color:var(--soft);font-style:italic;font-size:15px;margin-bottom:12px}
+.lyr{white-space:pre-line;font-family:Georgia,serif;font-size:17px;line-height:1.6}
+.lyr b{display:block;color:var(--wine);font-family:Figtree,sans-serif;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:16px 0 2px}
+.blur{filter:blur(5px);user-select:none;pointer-events:none}
+.lock{position:absolute;left:0;right:0;bottom:0;height:62%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:10px;padding:24px;border-radius:0 0 20px 20px;background:linear-gradient(to bottom,transparent,var(--panel) 45%);text-align:center}
+.lock p{font-weight:700}
+.offer{background:var(--wine-deep);color:#fbeff2;border-radius:20px;padding:22px;margin:20px 0}
+.offer h2{color:#fff}
+.offer ul{padding-left:20px;margin:12px 0 18px}
+.offer .btn{background:var(--gold);color:#2a1017;width:100%}
+.offer .btn:hover{background:#e0bd75}
+.price{font-size:15px;opacity:.85;margin-top:10px;text-align:center}
+.ajuste{margin-top:10px}
+.ajuste summary{cursor:pointer;color:var(--wine);font-weight:700}
+.small{font-size:14px;color:var(--soft)}
+</style>
+</head>
+<body>
+<div class="top">🎄 Mira <b>gratis</b> la letra de su canción antes de pagar</div>
+<header><a class="brand" href="/"><img src="img/icono.jpg" alt="" width="32" height="35">Melodía Nuestra</a><span class="small">Paso <span id="n">1</span> de 5</span></header>
+<main>
+  <div class="bar"><i id="bar"></i></div>
+  <form id="f" novalidate>
+    <input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <section class="step on" data-paso="1">
+      <p class="kicker">Empecemos</p>
+      <h1>¿Para quién es la canción?</h1>
+      <div class="chips" data-campo="relacion">
+        <button type="button">Mi mamá</button><button type="button">Mi papá</button><button type="button">Mi pareja</button>
+        <button type="button">Mi esposa</button><button type="button">Mi esposo</button><button type="button">Mi hijo o hija</button>
+        <button type="button">Mi abuelo o abuela</button><button type="button">Un amigo o amiga</button>
+        <button type="button">Alguien que ya no está</button>
+      </div>
+      <label for="persona">¿Cómo se llama?</label>
+      <input id="persona" name="persona" maxlength="40" placeholder="Ej.: Lupita" autocomplete="off">
+      <p class="help">Su nombre va en el coro de la canción.</p>
+    </section>
+
+    <section class="step" data-paso="2">
+      <p class="kicker">La ocasión</p>
+      <h1>¿Para qué momento es?</h1>
+      <div class="chips" data-campo="ocasion">
+        <button type="button">Navidad</button><button type="button">Cumpleaños</button><button type="button">Aniversario</button>
+        <button type="button">En su memoria</button><button type="button">Boda o pedida de mano</button>
+        <button type="button">Día de Reyes</button><button type="button">Solo porque sí</button>
+      </div>
+      <label>¿Qué estilo le gusta?</label>
+      <div class="chips" data-campo="estilo">
+        <button type="button">Balada romántica</button><button type="button">Pop latino</button><button type="button">Mariachi / Ranchera</button>
+        <button type="button">Banda</button><button type="button">Norteño</button><button type="button">Corrido tumbado</button>
+        <button type="button">Cumbia</button><button type="button">Bachata</button><button type="button">Bolero</button>
+        <button type="button">Salsa</button><button type="button">Reggaetón suave</button><button type="button">Acústico</button><button type="button">Cristiano</button>
+      </div>
+      <label>Voz</label>
+      <div class="chips" data-campo="voz">
+        <button type="button">Femenina</button><button type="button">Masculina</button><button type="button">Me da igual</button>
+      </div>
+    </section>
+
+    <section class="step" data-paso="3">
+      <p class="kicker">Lo más importante</p>
+      <h1>Cuéntanos su historia</h1>
+      <p class="help">Escribe como si nos lo contaras en persona. Mientras más real y concreto, más va a llorar.</p>
+      <label for="historia">Su historia <small>(qué han vivido, qué la hace especial)</small></label>
+      <textarea id="historia" name="historia" maxlength="1500" placeholder="Ej.: Mi mamá nos crió sola en Guadalajara trabajando en una panadería. Los domingos hacía chilaquiles y cantaba boleros en la cocina…"></textarea>
+      <label for="recuerdos">Detalles que no pueden faltar <small>(lugares, frases, manías, mascotas)</small></label>
+      <textarea id="recuerdos" name="recuerdos" maxlength="800" style="min-height:90px" placeholder="Ej.: el olor a pan, cuando me enseñó a andar en bici en el parque, su frase «tú puedes, mijo»"></textarea>
+    </section>
+
+    <section class="step" data-paso="4">
+      <p class="kicker">Toques finales</p>
+      <h1>Los detalles que la hacen suya</h1>
+      <label for="apodos">¿Cómo le dicen de cariño? <small>(opcional)</small></label>
+      <input id="apodos" name="apodos" maxlength="120" placeholder="Ej.: Mamá Lupe, gordita, mi reina">
+      <label for="mensaje">Un mensaje para el final de la canción <small>(opcional)</small></label>
+      <input id="mensaje" name="mensaje" maxlength="200" placeholder="Ej.: Gracias por todo, mamá. Te quiero.">
+      <label for="evitar">¿Algo que NO quieres que aparezca? <small>(opcional)</small></label>
+      <input id="evitar" name="evitar" maxlength="150">
+    </section>
+
+    <section class="step" data-paso="5">
+      <p class="kicker">Último paso</p>
+      <h1>¿A dónde te mandamos su letra?</h1>
+      <label for="cliente">Tu nombre</label>
+      <input id="cliente" name="cliente" maxlength="40" placeholder="Ej.: Diego" autocomplete="given-name">
+      <label for="email">Tu email</label>
+      <input id="email" name="email" type="email" maxlength="120" placeholder="tu@email.com" autocomplete="email">
+      <p class="help">La letra aparece aquí mismo en unos segundos. Gratis, sin tarjeta.</p>
+    </section>
+
+    <p class="err" id="err" role="alert"></p>
+    <div class="nav" id="nav">
+      <button type="button" class="back" id="atras" hidden>Atrás</button>
+      <button type="button" class="btn" id="sig">Continuar</button>
+    </div>
+  </form>
+
+  <section id="cargando" class="loading" hidden>
+    <div class="notes"><span>🎵</span><span>🎶</span><span>🎵</span></div>
+    <h2 id="frase">Leyendo su historia…</h2>
+    <p class="help">Esto tarda unos 20 segundos. No cierres la página.</p>
+  </section>
+
+  <section id="resultado" hidden>
+    <p class="kicker">Su letra está lista</p>
+    <h1>Así dice la canción para <span id="rNombre"></span> 💛</h1>
+    <div class="sheet">
+      <h3 id="rTitulo"></h3>
+      <p class="de" id="rDe"></p>
+      <div class="lyr" id="rVisible"></div>
+      <div style="position:relative">
+        <div class="lyr blur" id="rOculto" aria-hidden="true"></div>
+        <div class="lock"><p>🔒 El resto de la letra y la canción cantada llegan a tu email al confirmar.</p></div>
+      </div>
+    </div>
+    <div class="offer">
+      <h2>Ahora escúchala cantada, con su nombre</h2>
+      <ul>
+        <li>Esta misma letra, cantada y producida en <span id="rEstilo"></span></li>
+        <li><b>2 versiones</b> para que elijas tu favorita (MP3)</li>
+        <li>La letra completa en PDF para imprimir o regalar</li>
+        <li>Llega a tu email <b>en minutos</b></li>
+      </ul>
+      <a class="btn" id="pagar" href="https://pay.cakto.com.br/n5kyr2a_1387041">Quiero escucharla · US$ 19</a>
+      <p class="price">Pago único y seguro. Si al escucharla no te emociona, te devolvemos el 100%.</p>
+    </div>
+    <details class="ajuste">
+      <summary>¿Quieres cambiar algo de la letra antes?</summary>
+      <label for="ajuste">¿Qué cambiamos?</label>
+      <textarea id="ajuste" maxlength="400" style="min-height:90px" placeholder="Ej.: que mencione a mi hermana Sofía y que el coro sea más alegre"></textarea>
+      <div class="nav"><button type="button" class="btn" id="reescribir">Reescribir la letra</button></div>
+      <p class="small" style="margin-top:8px">Puedes ajustarla un par de veces gratis.</p>
+    </details>
+  </section>
+</main>
+
+<script>
+const API = 'https://script.google.com/macros/s/AKfycbxqSI5zSZxSTBE8n7Jtgz8rviQ9SHv8rc8s7ErCRlAN_birUH8vltjJAPOsK5Ml0eI/exec';
+const CHECKOUT = 'https://pay.cakto.com.br/n5kyr2a_1387041';
+const $ = s => document.querySelector(s);
+const pasos = [...document.querySelectorAll('.step')];
+const datos = { voz: 'Me da igual', estilo: 'Balada romántica', ocasion: 'Navidad' };
+let paso = 0;
+
+// chips: un valor por grupo
+document.querySelectorAll('.chips').forEach(g => {
+  const campo = g.dataset.campo;
+  g.querySelectorAll('button').forEach(b => {
+    b.setAttribute('aria-pressed', String(datos[campo] === b.textContent));
+    b.onclick = () => {
+      datos[campo] = b.textContent;
+      g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      $('#err').textContent = '';
+    };
+  });
+});
+
+const val = id => ($('#' + id).value || '').trim();
+const reglas = [
+  () => !datos.relacion ? 'Elige para quién es.' : !val('persona') ? 'Escribe su nombre.' : '',
+  () => '',
+  () => val('historia').length < 40 ? 'Cuéntanos un poco más (al menos un par de frases).' : '',
+  () => '',
+  () => !val('cliente') ? 'Escribe tu nombre.' : !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val('email')) ? 'Revisa tu email.' : '',
+];
+
+function mostrar(i) {
+  paso = i;
+  pasos.forEach((p, k) => p.classList.toggle('on', k === i));
+  $('#n').textContent = i + 1;
+  $('#bar').style.width = ((i + 1) / pasos.length * 100) + '%';
+  $('#atras').hidden = i === 0;
+  $('#sig').textContent = i === pasos.length - 1 ? 'Ver su letra gratis ✨' : 'Continuar';
+  $('#err').textContent = '';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+$('#atras').onclick = () => mostrar(paso - 1);
+$('#sig').onclick = () => {
+  const e = reglas[paso]();
+  if (e) { $('#err').textContent = e; return; }
+  if (paso < pasos.length - 1) mostrar(paso + 1); else enviar();
+};
+mostrar(0);
+
+const frases = ['Leyendo su historia…', 'Buscando las palabras justas…', 'Escribiendo el coro con su nombre…', 'Rimando los recuerdos…', 'Puliendo el último verso…'];
+let ultimo = null;
+
+async function enviar(ajuste) {
+  const cuerpo = Object.assign({}, datos, {
+    accion: 'letra', web: document.querySelector('[name=web]').value,
+    persona: val('persona'), historia: val('historia'), recuerdos: val('recuerdos'), apodos: val('apodos'),
+    mensaje: val('mensaje'), evitar: val('evitar'), cliente: val('cliente'), email: val('email'),
+    ajuste: ajuste || '',
+  });
+  $('#f').hidden = true; $('#resultado').hidden = true; $('#cargando').hidden = false;
+  let k = 0; const t = setInterval(() => { $('#frase').textContent = frases[++k % frases.length]; }, 4000);
+  try {
+    const r = await fetch(API, { method: 'POST', body: JSON.stringify(cuerpo) });
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error || 'error');
+    ultimo = cuerpo;
+    pintar(j.letra, cuerpo);
+    try { fbq('track', 'Lead', { content_name: 'Letra gratis', value: 19, currency: 'USD' }); } catch (e) {}
+  } catch (e) {
+    $('#f').hidden = false;
+    $('#err').textContent = e.message && e.message !== 'error' && e.message !== 'Failed to fetch' ? e.message : 'No pudimos escribir la letra ahora. Intenta de nuevo en un minuto.';
+  } finally {
+    clearInterval(t); $('#cargando').hidden = true;
+  }
+}
+
+function bloques(letra) {
+  return letra.split(/\n\s*\n/).map(b => {
+    const ls = b.trim().split('\n');
+    const m = ls[0].match(/^\[(.*)\]$/);
+    const nombres = { 'Intro': 'Intro', 'Verse 1': 'Verso 1', 'Verse 2': 'Verso 2', 'Verse': 'Verso', 'Chorus': 'Coro', 'Pre-Chorus': 'Pre-coro',
+      'Bridge': 'Puente', 'Final Chorus': 'Coro final', 'Outro': 'Final' };
+    return m ? { t: nombres[m[1]] || m[1], l: ls.slice(1).join('\n') } : { t: '', l: ls.join('\n') };
+  }).filter(b => b.l.trim());
+}
+const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+const html = bs => bs.map(b => (b.t ? `<b>${esc(b.t)}</b>` : '') + esc(b.l)).join('\n');
+
+function pintar(letra, c) {
+  const bs = bloques(letra);
+  const iCoro = bs.findIndex(b => /coro/i.test(b.t));
+  const corte = Math.max(2, iCoro >= 0 ? iCoro + 1 : 3);
+  $('#rNombre').textContent = c.persona;
+  $('#rTitulo').textContent = 'Para ' + c.persona;
+  $('#rDe').textContent = 'Con cariño, de ' + c.cliente;
+  $('#rEstilo').textContent = c.estilo.toLowerCase();
+  $('#rVisible').innerHTML = html(bs.slice(0, corte));
+  $('#rOculto').innerHTML = html(bs.slice(corte, corte + 3)) || '…';
+  const u = new URL(CHECKOUT);
+  u.searchParams.set('email', c.email); u.searchParams.set('confirmEmail', c.email); u.searchParams.set('name', c.cliente);
+  const q = new URLSearchParams(location.search);
+  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'].forEach(k => q.get(k) && u.searchParams.set(k, q.get(k)));
+  $('#pagar').href = u.toString();
+  $('#resultado').hidden = false;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+$('#pagar').onclick = () => { try { fbq('track', 'InitiateCheckout', { value: 19, currency: 'USD' }); } catch (e) {} };
+$('#reescribir').onclick = () => {
+  const a = val('ajuste');
+  if (a.length < 5) { $('#ajuste').focus(); return; }
+  enviar(a);
+};
+</script>
+</body>
+</html>
