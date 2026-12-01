@@ -1,0 +1,12 @@
+<!doctype html><meta charset=utf-8><title>relay</title><meta name=robots content=noindex>
+<script>
+addEventListener('message', async e => {
+  const want = e.data && e.data.want; if (!want) return;
+  for (const n of want) {
+    const b = await (await fetch('/ig/' + n, {cache: 'no-store'})).arrayBuffer();
+    e.source.postMessage({name: n, buf: b}, '*', [b]);
+  }
+  e.source.postMessage({done: true}, '*');
+});
+if (opener) opener.postMessage({relayReady: true}, '*');
+</script>
