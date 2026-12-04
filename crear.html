@@ -185,7 +185,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--wine)}
         <li>La letra completa en PDF para imprimir o regalar</li>
         <li>Llega a tu email <b>en minutos</b></li>
       </ul>
-      <a class="btn" id="pagar" href="https://pay.cakto.com.br/n5kyr2a_1387041">Quiero escucharla · US$ 19</a>
+      <a class="btn" id="pagar" href="https://pay.cakto.com.br/n5kyr2a_1387041">Quiero escucharla · <span data-mx="MXN $399">US$ 19</span></a>
       <p class="price">Pago único y seguro. Si al escucharla no te emociona, te devolvemos el 100%.</p>
     </div>
     <details class="ajuste">
@@ -198,9 +198,9 @@ input:focus,textarea:focus{outline:none;border-color:var(--wine)}
   </section>
 </main>
 
+<script src="/precio.js"></script>
 <script>
 const API = 'https://script.google.com/macros/s/AKfycbxqSI5zSZxSTBE8n7Jtgz8rviQ9SHv8rc8s7ErCRlAN_birUH8vltjJAPOsK5Ml0eI/exec';
-const CHECKOUT = 'https://pay.cakto.com.br/n5kyr2a_1387041';
 const $ = s => document.querySelector(s);
 const pasos = [...document.querySelectorAll('.step')];
 const datos = { voz: 'Me da igual', estilo: 'Balada romántica', ocasion: 'Navidad' };
@@ -295,7 +295,7 @@ function pintar(letra, c) {
   $('#rEstilo').textContent = c.estilo.toLowerCase();
   $('#rVisible').innerHTML = html(bs.slice(0, corte));
   $('#rOculto').innerHTML = html(bs.slice(corte, corte + 3)) || '…';
-  const u = new URL(CHECKOUT);
+  const u = new URL(MN.checkout());
   u.searchParams.set('email', c.email); u.searchParams.set('confirmEmail', c.email); u.searchParams.set('name', c.cliente);
   const q = new URLSearchParams(location.search);
   ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'].forEach(k => q.get(k) && u.searchParams.set(k, q.get(k)));
@@ -303,7 +303,10 @@ function pintar(letra, c) {
   $('#resultado').hidden = false;
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
-$('#pagar').onclick = () => { try { fbq('track', 'InitiateCheckout', { value: 19, currency: 'USD' }); } catch (e) {} };
+$('#pagar').onclick = () => {
+  if (ultimo) { const u = new URL($('#pagar').href); const b = new URL(MN.checkout()); u.protocol = b.protocol; u.host = b.host; u.pathname = b.pathname; $('#pagar').href = u.toString(); }
+  try { fbq('track', 'InitiateCheckout', { value: 19, currency: 'USD' }); } catch (e) {}
+};
 $('#reescribir').onclick = () => {
   const a = val('ajuste');
   if (a.length < 5) { $('#ajuste').focus(); return; }
