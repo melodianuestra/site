@@ -169,8 +169,14 @@ input:focus,textarea:focus{outline:none;border-color:var(--wine)}
   </section>
 
   <section id="resultado" hidden>
-    <p class="kicker">Su letra está lista</p>
+    <p class="kicker">Su canción está lista</p>
     <h1>Así dice la canción para <span id="rNombre"></span> 💛</h1>
+    <div class="muestra" id="muestra">
+      <p class="kicker">🎧 Escucha su coro</p>
+      <div id="mCarga"><div class="notes"><span>🎵</span><span>🎶</span><span>🎵</span></div><p class="help" id="mFrase">Estamos cantando su coro con su nombre… (unos segundos)</p></div>
+      <audio id="mAudio" controls preload="auto" hidden></audio>
+      <p class="small" id="mNota" hidden>Así suena el coro. La canción completa (2:30) llega a tu email al confirmar.</p>
+    </div>
     <div class="sheet">
       <h3 id="rTitulo"></h3>
       <p class="de" id="rDe"></p>
@@ -179,12 +185,6 @@ input:focus,textarea:focus{outline:none;border-color:var(--wine)}
         <div class="lyr blur" id="rOculto" aria-hidden="true"></div>
         <div class="lock"><p>🔒 El resto de la letra y la canción cantada llegan a tu email al confirmar.</p></div>
       </div>
-    </div>
-    <div class="muestra" id="muestra">
-      <p class="kicker">🎧 Escucha su coro</p>
-      <div id="mCarga"><div class="notes"><span>🎵</span><span>🎶</span><span>🎵</span></div><p class="help" id="mFrase">Estamos cantando su coro con su nombre… (unos segundos)</p></div>
-      <audio id="mAudio" controls preload="auto" hidden></audio>
-      <p class="small" id="mNota" hidden>Así suena el coro. La canción completa (2:30) llega a tu email al confirmar.</p>
     </div>
     <div class="offer">
       <h2>Llévate la canción completa, con su nombre</h2>
