@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Crea su canción · Melodía Nuestra</title>
-<meta name="description" content="Cuéntanos su historia y mira gratis la letra de su canción antes de pagar.">
+<meta name="description" content="Cuéntanos su historia y escucha gratis su coro cantado con su nombre antes de pagar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
 <!-- Meta Pixel -->
@@ -76,10 +76,13 @@ input:focus,textarea:focus{outline:none;border-color:var(--wine)}
 .ajuste{margin-top:10px}
 .ajuste summary{cursor:pointer;color:var(--wine);font-weight:700}
 .small{font-size:14px;color:var(--soft)}
+.muestra{background:#fff;border:2px solid #C9A35A;border-radius:18px;padding:18px 20px;margin:18px 0;text-align:center}
+.muestra audio{width:100%;margin-top:6px}
+.muestra .kicker{margin-bottom:6px}
 </style>
 </head>
 <body>
-<div class="top">🎄 Mira <b>gratis</b> la letra de su canción antes de pagar</div>
+<div class="top">🎄 Escucha <b>gratis</b> su coro cantado con su nombre antes de pagar</div>
 <header><a class="brand" href="/"><img src="img/icono.jpg" alt="" width="32" height="35">Melodía Nuestra</a><span class="small">Paso <span id="n">1</span> de 5</span></header>
 <main>
   <div class="bar"><i id="bar"></i></div>
@@ -177,15 +180,21 @@ input:focus,textarea:focus{outline:none;border-color:var(--wine)}
         <div class="lock"><p>🔒 El resto de la letra y la canción cantada llegan a tu email al confirmar.</p></div>
       </div>
     </div>
+    <div class="muestra" id="muestra">
+      <p class="kicker">🎧 Escucha su coro</p>
+      <div id="mCarga"><div class="notes"><span>🎵</span><span>🎶</span><span>🎵</span></div><p class="help" id="mFrase">Estamos cantando su coro con su nombre… (unos segundos)</p></div>
+      <audio id="mAudio" controls preload="auto" hidden></audio>
+      <p class="small" id="mNota" hidden>Así suena el coro. La canción completa (2:30) llega a tu email al confirmar.</p>
+    </div>
     <div class="offer">
-      <h2>Ahora escúchala cantada, con su nombre</h2>
+      <h2>Llévate la canción completa, con su nombre</h2>
       <ul>
         <li>Esta misma letra, cantada y producida en <span id="rEstilo"></span></li>
         <li><b>2 versiones</b> para que elijas tu favorita (MP3)</li>
         <li>La letra completa en PDF para imprimir o regalar</li>
         <li>Llega a tu email <b>en minutos</b></li>
       </ul>
-      <a class="btn" id="pagar" href="https://pay.cakto.com.br/n5kyr2a_1387041">Quiero escucharla · <span data-mx="MXN $399">US$ 19</span></a>
+      <a class="btn" id="pagar" href="https://pay.cakto.com.br/n5kyr2a_1387041">Quiero la canción completa · <span data-mx="MXN $199">US$ 19</span></a>
       <p class="price">Pago único y seguro. Si al escucharla no te emociona, te devolvemos el 100%.</p>
     </div>
     <details class="ajuste">
@@ -264,6 +273,7 @@ async function enviar(ajuste) {
     if (!j.ok) throw new Error(j.error || 'error');
     ultimo = cuerpo;
     pintar(j.letra, cuerpo);
+    pedirMuestra(j.id, cuerpo.email);
     try { fbq('track', 'Lead', { content_name: 'Letra gratis', value: 19, currency: 'USD' }); } catch (e) {}
   } catch (e) {
     $('#f').hidden = false;
@@ -307,6 +317,23 @@ $('#pagar').onclick = () => {
   if (ultimo) { const u = new URL($('#pagar').href); const b = new URL(MN.checkout()); u.protocol = b.protocol; u.host = b.host; u.pathname = b.pathname; $('#pagar').href = u.toString(); }
   try { fbq('track', 'InitiateCheckout', { value: 19, currency: 'USD' }); } catch (e) {}
 };
+async function pedirMuestra(id, email) {
+  const box = $('#muestra'), au = $('#mAudio');
+  box.hidden = false; $('#mCarga').hidden = false; au.hidden = true; $('#mNota').hidden = true;
+  const fr = ['Estamos cantando su coro con su nombre… (unos segundos)', 'Afinando la voz…', 'Mezclando los instrumentos…', 'Ya casi…'];
+  let k = 0; const t = setInterval(() => { $('#mFrase').textContent = fr[++k % fr.length]; }, 5000);
+  try {
+    if (!id || id === 'x') throw new Error('sin id');
+    const r = await fetch(API, { method: 'POST', body: JSON.stringify({ accion: 'muestra', id, email }) });
+    const j = await r.json();
+    if (!j.ok || !j.audio) throw new Error(j.error || 'error');
+    au.src = 'data:audio/mpeg;base64,' + j.audio;
+    au.hidden = false; $('#mNota').hidden = false;
+    try { fbq('trackCustom', 'MuestraCantada'); } catch (e) {}
+  } catch (e) {
+    box.hidden = true;
+  } finally { clearInterval(t); $('#mCarga').hidden = true; }
+}
 $('#reescribir').onclick = () => {
   const a = val('ajuste');
   if (a.length < 5) { $('#ajuste').focus(); return; }
